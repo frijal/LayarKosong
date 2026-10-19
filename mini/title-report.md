@@ -1,5 +1,5 @@
 # Website Metadata Audit Report
-Generated on: 10/13/2026, 7:45:20 PM
+Generated on: 10/19/2026, 7:02:09 PM
 
 | File Path | Page Title (SEO) | OG Title (Social) | OG Site Name | Status |
 | :--- | :--- | :--- | :--- | :--- |
@@ -15,7 +15,7 @@ Generated on: 10/13/2026, 7:45:20 PM
 | `img.html` | Galeri Gambar - Koleksi Visual Artikel - Layar Kosong | Galeri Gambar | Layar Kosong | ✅ Perfect |
 | `index.html` | Layar Kosong | Layar Kosong | Layar Kosong | ⚠️ Partial |
 | `lisensi.html` | CC BY 4.0 International Legal Code - Layar Kosong | CC BY 4.0 International Legal Code | Layar Kosong | ✅ Perfect |
-| `llms-index.html` | Layar Kosong - LLM Index v26.29 | *(Missing)* | *(Missing)* | ⚠️ Partial |
+| `llms-index.html` | Layar Kosong - LLM Index v26.30 | *(Missing)* | *(Missing)* | ⚠️ Partial |
 | `privacy.html` | Kebijakan Privasi & Informasi Hukum Legal - Layar Kosong | Kebijakan Privasi & Informasi Hukum Legal | Layar Kosong | ✅ Perfect |
 | `security-policy.html` | Security Policy - Layar Kosong | Security Policy - Layar Kosong | Layar Kosong | ⚠️ Partial |
 | `sitemap.html` | Sitemap Artikel - Daftar Isi Lengkap - Layar Kosong | Sitemap Artikel – Daftar Isi Lengkap | Layar Kosong | ✅ Perfect |
@@ -1276,6 +1276,7 @@ Generated on: 10/13/2026, 7:45:20 PM
 | `artikel/perjalanan-kalender-hijriah-global-oki.html` | Misi OKI Menyatukan Kalender Hijriah: Satu Hari Raya untuk Dunia - Layar Kosong | Misi OKI Menyatukan Kalender Hijriah: Satu Hari Raya untuk Dunia | Layar Kosong | ✅ Perfect |
 | `artikel/perjalanan-ubuntu-jogja-gcos.html` | Ubuntu Jogja ke GCOS Jakarta - Layar Kosong | Ubuntu Jogja ke GCOS Jakarta | Layar Kosong | ✅ Perfect |
 | `artikel/perjanjian-madinah.html` | Kisah Perjanjian Madinah & Persiapan Perang Badar - Layar Kosong | Kisah Perjanjian Madinah & Persiapan Perang Badar | Layar Kosong | ✅ Perfect |
+| `artikel/perl-warning-setting-locale-failed-arch-linux.html` | Warning Perl Setting Locale Failed di Arch Linux - Layar Kosong | Warning Perl Setting Locale Failed di Arch Linux | Layar Kosong | ✅ Perfect |
 | `artikel/perlukah-pakai-cpanel.html` | Perlukah Pakai cPanel untuk Kelola Domain? - Layar Kosong | Perlukah Pakai cPanel untuk Kelola Domain? | Layar Kosong | ✅ Perfect |
 | `artikel/perniagaan-paling-jitu.html` | Perniagaan Paling Jitu: Ketika Tuhan Menjadi Mitra Bisnis Anda - Layar Kosong | Perniagaan Paling Jitu: Ketika Tuhan Menjadi Mitra Bisnis Anda | Layar Kosong | ✅ Perfect |
 | `artikel/perpisahan-doraemon-tv-nasional.html` | Perjalanan 35 Tahun Doraemon di TV Nasional Resmi Berakhir - Layar Kosong | Perjalanan 35 Tahun Doraemon di TV Nasional Resmi Berakhir | Layar Kosong | ✅ Perfect |
@@ -2907,6 +2908,7 @@ Generated on: 10/13/2026, 7:45:20 PM
 | `sistem-terbuka/performa-aur-shelly-vs-octopi.html` | Performa AUR: Shelly vs Octopi di Arch Linux - Layar Kosong | Performa AUR: Shelly vs Octopi di Arch Linux | Layar Kosong | ✅ Perfect |
 | `sistem-terbuka/perintah-teks.html` | Perintah Teks di Linux - Panduan Santai & Lengkap - Layar Kosong | Perintah Teks di Linux - Panduan Santai & Lengkap | Layar Kosong | ✅ Perfect |
 | `sistem-terbuka/perjalanan-ubuntu-jogja-gcos.html` | Ubuntu Jogja ke GCOS Jakarta - Layar Kosong | Ubuntu Jogja ke GCOS Jakarta | Layar Kosong | ✅ Perfect |
+| `sistem-terbuka/perl-warning-setting-locale-failed-arch-linux.html` | Warning Perl Setting Locale Failed di Arch Linux - Layar Kosong | Warning Perl Setting Locale Failed di Arch Linux | Layar Kosong | ✅ Perfect |
 | `sistem-terbuka/persistent-storage-live-usb-linux.html` | Panduan Memahami Persistent Storage vs Non Persistent Mode di Live USB Linux - Layar Kosong | Panduan Memahami Persistent Storage vs Non Persistent Mode di Live USB Linux | Layar Kosong | ✅ Perfect |
 | `sistem-terbuka/pilih-shell-linux-quiz.html` | Perang Shell Linux: Bash, Zsh, Fish, atau PowerShell? Ikuti Kuisnya! - Layar Kosong | Perang Shell Linux: Bash, Zsh, Fish, atau PowerShell? Ikuti Kuisnya! | Layar Kosong | ✅ Perfect |
 | `sistem-terbuka/pindah-floorp-ke-vivaldi.html` | Pindah dari Floorp ke Vivaldi? Pro, Kontra & Saran - Layar Kosong | Pindah dari Floorp ke Vivaldi? Pro, Kontra & Saran | Layar Kosong | ✅ Perfect |
