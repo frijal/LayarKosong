@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="id-ID" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
-<head>
+<!DOCTYPE html><html lang="id-ID" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panduan Lengkap Robocopy: Backup, Sinkronisasi, Optimasi</title>
@@ -41,8 +39,8 @@
   <meta property="article:tag" content="Error Auditing">
   <meta name="promphint" content="Solusi mengatasi error auditing saat menjalankan Robocopy di Windows? Gunakan parameter /COPY:DAT untuk melewati penyalinan informasi audit keamanan, atau jalankan terminal dengan hak akses Administrator.">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/github-dark.min.css">
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js"></script>
+  <link rel="stylesheet" href="/ext/github-dark.min.css">
+  <script defer src="/ext/highlight.js"></script>
   <script defer>
     document.addEventListener('DOMContentLoaded',()=>{hljs.highlightAll();});
   </script>
@@ -323,7 +321,7 @@
   <main class="container">
     <article>
       <header>
-        <h1>📋 Panduan Lengkap Robocopy: Backup, Sinkronisasi, dan Optimasi</h1>
+        <h1>&#x1f4cb; Panduan Lengkap Robocopy: Backup, Sinkronisasi, dan Optimasi</h1>
         <p class="lead">Referensi komprehensif manajemen replikasi data di Windows menggunakan <b>Robocopy</b>, mencakup struktur sintaks jaringan UNC, penanganan izin akses auditing, pembuatan skrip otomatis <code>.bat</code>, penjadwalan Task Scheduler, hingga optimasi kecepatan transfer lewat WLAN.</p>
       </header>
 
@@ -336,49 +334,49 @@
 
         <figure>
           <img src="https://dalam.web.id/img/pbs.twimg.com/137cf8d87c50fe8.webp" alt="Ilustrasi teknis arsitektur Robocopy untuk sinkronisasi folder dan optimasi backup jaringan di Windows" width="1200" height="630" fetchpriority="high" decoding="async">
-          <figcaption>💡 Ilustrasi alur replikasi dan sinkronisasi direktori lintas jaringan menggunakan utilitas bawaan Windows.</figcaption>
+          <figcaption>&#x1f4a1; Ilustrasi alur replikasi dan sinkronisasi direktori lintas jaringan menggunakan utilitas bawaan Windows.</figcaption>
         </figure>
 
         <section>
-          <h2>⚙️ Memahami Anatomi Perintah dan Sintaks Rekomendasi Robocopy</h2>
-          <p>Struktur dasar pemanggilan perintah ini mengikuti pola <code>robocopy "Sumber" "Tujuan" [Daftar_Opsi]</code>. Untuk kebutuhan sinkronisasi satu arah dari penyimpanan bersama berbasis jaringan lokal (<i>UNC Share</i>) menuju penyimpanan lokal tanpa menimpa berkas yang lebih baru di komputer tujuan, kombinasi parameter berikut adalah standar paling aman dan efisien.</p>
+          <h2>&#x2699;&#xfe0f; Memahami Anatomi Perintah dan Sintaks Rekomendasi Robocopy</h2>
+          <p>Struktur dasar pemanggilan perintah ini mengikuti pola <code>robocopy &quot;Sumber&quot; &quot;Tujuan&quot; [Daftar_Opsi]</code>. Untuk kebutuhan sinkronisasi satu arah dari penyimpanan bersama berbasis jaringan lokal (<i>UNC Share</i>) menuju penyimpanan lokal tanpa menimpa berkas yang lebih baru di komputer tujuan, kombinasi parameter berikut adalah standar paling aman dan efisien.</p>
 
-          <pre><code class="language-dos">robocopy "\\192.168.9.166\Lokasi Awal\Folder Target" "C:\Users\Server\Documents\Tujuan\Folder Target" /E /XO /W:0 /R:0 /COPY:DAT /DCOPY:DAT /MT:16</code></pre>
+          <pre><code class="language-dos">robocopy &quot;\\192.168.9.166\Lokasi Awal\Folder Target&quot; &quot;C:\Users\Server\Documents\Tujuan\Folder Target&quot; /E /XO /W:0 /R:0 /COPY:DAT /DCOPY:DAT /MT:16</code></pre>
 
-          <p>Perhatikan bahwa setiap jalur direktori yang mengandung karakter spasi <b>wajib</b> diapit menggunakan tanda kutip ganda (<code>"..."</code>). Selain itu, hindari menambahkan karakter garis miring terbalik (<code>\</code>) tepat sebelum tanda kutip penutup, karena parser baris perintah Windows dapat membacanya sebagai karakter <i>escape</i> yang merusak struktur argumen.</p>
+          <p>Perhatikan bahwa setiap jalur direktori yang mengandung karakter spasi <b>wajib</b> diapit menggunakan tanda kutip ganda (<code>&quot;...&quot;</code>). Selain itu, hindari menambahkan karakter garis miring terbalik (<code>\</code>) tepat sebelum tanda kutip penutup, karena parser baris perintah Windows dapat membacanya sebagai karakter <i>escape</i> yang merusak struktur argumen.</p>
 
           <details>
-            <summary><b>📘 Rincian Fungsi Setiap Parameter dan Aturan Struktur Folder</b></summary>
+            <summary><b>&#x1f4d8; Rincian Fungsi Setiap Parameter dan Aturan Struktur Folder</b></summary>
             <div class="details-content">
               <h3>1. Kesesuaian Nama Folder Sumber dan Tujuan</h3>
               <p>Utilitas ini menyalin <i>isi</i> dari folder sumber ke dalam folder tujuan, bukan memindahkan bungkus foldernya secara utuh seperti perilaku klik kanan di antarmuka grafis. Oleh sebab itu, pastikan nama folder akhir pada alamat sumber dan tujuan ditulis identik (misalnya sama-sama diakhiri dengan <code>\Folder Target</code>) agar berkas tidak berceceran di direktori induk.</p>
 
               <h3>2. Bedah Parameter Eksekusi</h3>
               <ul>
-                <li><b><code>/E</code></b> — Menyalin seluruh subdirektori di dalam jalur sumber secara rekursif, termasuk folder yang masih kosong.</li>
-                <li><b><code>/XO</code></b> — Singkatan dari <i>Exclude Older</i>. Opsi ini memerintahkan mesin penyalin untuk melewati berkas dari sumber apabila di folder tujuan sudah terdapat berkas dengan nama sama namun memiliki <i>timestamp</i> modifikasi yang lebih baru.</li>
-                <li><b><code>/R:0</code></b> — Menentukan jumlah percobaan ulang (<i>retry</i>) sebanyak 0 kali jika menemukan berkas yang sedang terkunci atau gagal diakses. Standar bawaan Windows adalah 1.000.000 kali percobaan yang bisa membuat skrip macet berjam-jam.</li>
-                <li><b><code>/W:0</code></b> — Menetapkan jeda waktu tunggu (<i>wait time</i>) antar-percobaan ulang menjadi 0 detik (standar bawaannya adalah 30 detik).</li>
-                <li><b><code>/COPY:DAT</code></b> — Menyalin <b>D</b>ata isi berkas, <b>A</b>ttributes (atribut sistem/tersembunyi), dan <b>T</b>imestamps (waktu pembuatan/modifikasi) tanpa menyertakan izin ACL yang rumit atau log audit keamanan.</li>
-                <li><b><code>/DCOPY:DAT</code></b> — Memastikan direktori atau folder yang disalin juga mempertahankan stempel waktu asli miliknya, bukan berubah menjadi tanggal saat folder baru dibuat di tujuan.</li>
-                <li><b><code>/MT:16</code></b> — Mengaktifkan pemrosesan paralel menggunakan 16 <i>thread</i> sekaligus untuk mendongkrak kecepatan saat berhadapan dengan ribuan berkas berukuran kecil.</li>
+                <li><b><code>/E</code></b> &#x2014; Menyalin seluruh subdirektori di dalam jalur sumber secara rekursif, termasuk folder yang masih kosong.</li>
+                <li><b><code>/XO</code></b> &#x2014; Singkatan dari <i>Exclude Older</i>. Opsi ini memerintahkan mesin penyalin untuk melewati berkas dari sumber apabila di folder tujuan sudah terdapat berkas dengan nama sama namun memiliki <i>timestamp</i> modifikasi yang lebih baru.</li>
+                <li><b><code>/R:0</code></b> &#x2014; Menentukan jumlah percobaan ulang (<i>retry</i>) sebanyak 0 kali jika menemukan berkas yang sedang terkunci atau gagal diakses. Standar bawaan Windows adalah 1.000.000 kali percobaan yang bisa membuat skrip macet berjam-jam.</li>
+                <li><b><code>/W:0</code></b> &#x2014; Menetapkan jeda waktu tunggu (<i>wait time</i>) antar-percobaan ulang menjadi 0 detik (standar bawaannya adalah 30 detik).</li>
+                <li><b><code>/COPY:DAT</code></b> &#x2014; Menyalin <b>D</b>ata isi berkas, <b>A</b>ttributes (atribut sistem/tersembunyi), dan <b>T</b>imestamps (waktu pembuatan/modifikasi) tanpa menyertakan izin ACL yang rumit atau log audit keamanan.</li>
+                <li><b><code>/DCOPY:DAT</code></b> &#x2014; Memastikan direktori atau folder yang disalin juga mempertahankan stempel waktu asli miliknya, bukan berubah menjadi tanggal saat folder baru dibuat di tujuan.</li>
+                <li><b><code>/MT:16</code></b> &#x2014; Mengaktifkan pemrosesan paralel menggunakan 16 <i>thread</i> sekaligus untuk mendongkrak kecepatan saat berhadapan dengan ribuan berkas berukuran kecil.</li>
               </ul>
 
               <div class="callout">
-                <p>⚠️ <b>Peringatan Penggunaan Flag /MIR:</b> Banyak tutorial menyarankan opsi <code>/MIR</code> (<i>Mirror</i>). Pahami bahwa <code>/MIR</code> setara dengan gabungan <code>/E</code> dan <code>/PURGE</code>, yang berarti berkas apa pun di folder tujuan yang sudah tidak ada di folder sumber <b>akan dihapus permanen</b>. Gunakan <code>/E /XO</code> jika tujuan Anda adalah mengumpulkan cadangan tanpa menghapus histori berkas lama.</p>
+                <p>&#x26a0;&#xfe0f; <b>Peringatan Penggunaan Flag /MIR:</b> Banyak tutorial menyarankan opsi <code>/MIR</code> (<i>Mirror</i>). Pahami bahwa <code>/MIR</code> setara dengan gabungan <code>/E</code> dan <code>/PURGE</code>, yang berarti berkas apa pun di folder tujuan yang sudah tidak ada di folder sumber <b>akan dihapus permanen</b>. Gunakan <code>/E /XO</code> jika tujuan Anda adalah mengumpulkan cadangan tanpa menghapus histori berkas lama.</p>
               </div>
             </div>
           </details>
         </section>
 
         <section>
-          <h2>🚨 Mengatasi Kendala Izin Akses dan Pesan Error Auditing</h2>
+          <h2>&#x1f6a8; Mengatasi Kendala Izin Akses dan Pesan Error Auditing</h2>
           <p>Saat menyalin berkas menggunakan parameter <code>/COPYALL</code> atau <code>/SEC</code> pada akun pengguna standar maupun sesi terjadwal, proses eksekusi sering kali langsung terhenti dengan pesan kegagalan: <code>ERROR : You do not have the Manage Auditing user right. You need this to copy auditing information (/COPY:U or /COPYALL).</code> Solusi tercepat untuk menuntaskan masalah ini adalah mengganti flag penyalinan menjadi <code>/COPY:DAT</code> (atau <code>/COPY:DATSO</code> jika tetap membutuhkan informasi pemilik dan izin dasar NTFS) sehingga atribut audit keamanan (<code>U</code>) tidak ikut diekstraksi.</p>
 
-          <p>Pesan peringatan tersebut muncul karena parameter <code>/COPYALL</code> merupakan alias dari <code>/COPY:DATSOU</code>. Huruf terakhir (<b>U</b> — <i>Auditing information</i>) berkaitan erat dengan catatan log keamanan sistem operasi yang hanya boleh dibaca dan ditulis oleh entitas dengan hak khusus tingkat tinggi di Windows.</p>
+          <p>Pesan peringatan tersebut muncul karena parameter <code>/COPYALL</code> merupakan alias dari <code>/COPY:DATSOU</code>. Huruf terakhir (<b>U</b> &#x2014; <i>Auditing information</i>) berkaitan erat dengan catatan log keamanan sistem operasi yang hanya boleh dibaca dan ditulis oleh entitas dengan hak khusus tingkat tinggi di Windows.</p>
 
           <details>
-            <summary><b>🛠️ Tiga Langkah Teknis Menangani Error Manage Auditing User Right</b></summary>
+            <summary><b>&#x1f6e0;&#xfe0f; Tiga Langkah Teknis Menangani Error Manage Auditing User Right</b></summary>
             <div class="details-content">
               <h3>Opsi 1: Memangkas Atribut Audit dengan /COPY:DAT (Paling Direkomendasikan)</h3>
               <p>Untuk 99% kebutuhan pencadangan dokumen kantor, media, maupun basis data lokal, informasi audit (siapa saja yang pernah gagal membuka berkas tersebut di masa lalu) sama sekali tidak dibutuhkan di folder cadangan. Cukup gunakan <code>/COPY:DAT</code> agar proses berjalan mulus tanpa memerlukan hak akses ekstra.</p>
@@ -399,22 +397,22 @@
         </section>
 
         <section>
-          <h2>📄 Otomatisasi Multi-Folder dengan Skrip Batch dan Pencatatan Log Dinamis</h2>
+          <h2>&#x1f4c4; Otomatisasi Multi-Folder dengan Skrip Batch dan Pencatatan Log Dinamis</h2>
           <p>Mengetik ulang perintah panjang setiap hari tentu rawan salah ketik. Anda dapat menggabungkan beberapa instruksi penyalinan sekaligus ke dalam satu berkas skrip <code>backup.bat</code> yang dieksekusi secara berurutan dari atas ke bawah, lengkap dengan pencatatan log otomatis ke direktori khusus seperti <code>C:\Logs</code> agar riwayat keberhasilan transfer mudah diaudit kapan saja.</p>
 
           <pre><code class="language-dos">@echo off
 rem === Job Backup Pertama ===
-robocopy "\\192.168.9.166\Lokasi Awal\Folder Target" "C:\Users\Server\Documents\Tujuan\Folder Target" /E /XO /W:0 /R:0 /COPY:DAT /DCOPY:DAT /MT:16 /LOG:"C:\Logs\robocopy_1backup.log"
+robocopy &quot;\\192.168.9.166\Lokasi Awal\Folder Target&quot; &quot;C:\Users\Server\Documents\Tujuan\Folder Target&quot; /E /XO /W:0 /R:0 /COPY:DAT /DCOPY:DAT /MT:16 /LOG:&quot;C:\Logs\robocopy_1backup.log&quot;
 
 rem === Job Backup Kedua ===
-robocopy "\\192.168.9.166\Lokasi Awal\Nama Folder Harus Sama" "C:\Users\Server\Documents\Tujuan\Nama Folder Harus Sama" /E /XO /W:0 /R:0 /COPY:DAT /DCOPY:DAT /MT:16 /LOG:"C:\Logs\robocopy_2backup.log"
+robocopy &quot;\\192.168.9.166\Lokasi Awal\Nama Folder Harus Sama&quot; &quot;C:\Users\Server\Documents\Tujuan\Nama Folder Harus Sama&quot; /E /XO /W:0 /R:0 /COPY:DAT /DCOPY:DAT /MT:16 /LOG:&quot;C:\Logs\robocopy_2backup.log&quot;
 
 echo Semua proses pencadangan telah selesai!</code></pre>
 
           <p>Perhatikan bahwa perintah <code>pause</code> di baris paling bawah sengaja dihilangkan apabila berkas <code>.bat</code> ini hendak dipasang pada sistem otomatisasi. Jika <code>pause</code> masih tertinggal, skrip yang berjalan di latar belakang akan terus menggantung menunggu ketukan tombol <i>keyboard</i> yang tidak pernah datang.</p>
 
           <details>
-            <summary><b>🕒 Skrip Log Berbasis Timestamp dan Tabel Kode Status (%ERRORLEVEL%)</b></summary>
+            <summary><b>&#x1f552; Skrip Log Berbasis Timestamp dan Tabel Kode Status (%ERRORLEVEL%)</b></summary>
             <div class="details-content">
               <h3>Meracik Nama File Log dengan Tanggal dan Jam Eksekusi</h3>
               <p>Parameter <code>/LOG:namafile.log</code> secara bawaan akan menimpa catatan lama setiap kali skrip dijalankan. Agar seluruh perintah dalam satu sesi tercatat rapi di dalam satu berkas log baru yang dinamai sesuai tanggal dan jam eksekusi, gunakan operator <code>/LOG+:</code> (tanda tambah berarti <i>append</i> atau menambahkan di baris bawah) seperti contoh berikut:</p>
@@ -424,16 +422,16 @@ set LOGDIR=C:\Logs
 set LOGFILE=%LOGDIR%\robocopy_all_%date:~-4,4%%date:~-10,2%%date:~-7,2%_%time:~0,2%%time:~3,2%.log
 set LOGFILE=%LOGFILE: =0%
 
-if not exist "%LOGDIR%" mkdir "%LOGDIR%"
+if not exist &quot;%LOGDIR%&quot; mkdir &quot;%LOGDIR%&quot;
 
-echo ============================================== &gt;&gt; "%LOGFILE%"
-echo Mulai Eksekusi: %date% %time% &gt;&gt; "%LOGFILE%"
-echo ============================================== &gt;&gt; "%LOGFILE%"
+echo ============================================== &gt;&gt; &quot;%LOGFILE%&quot;
+echo Mulai Eksekusi: %date% %time% &gt;&gt; &quot;%LOGFILE%&quot;
+echo ============================================== &gt;&gt; &quot;%LOGFILE%&quot;
 
-robocopy "\\192.168.9.166\Lokasi Awal\Folder Target" "C:\Users\Server\Documents\Tujuan\Folder Target" /E /XO /W:0 /R:0 /COPY:DAT /DCOPY:DAT /MT:16 /LOG+:"%LOGFILE%"
-robocopy "\\192.168.9.166\Lokasi Awal\Nama Folder Harus Sama" "C:\Users\Server\Documents\Tujuan\Nama Folder Harus Sama" /E /XO /W:0 /R:0 /COPY:DAT /DCOPY:DAT /MT:16 /LOG+:"%LOGFILE%"
+robocopy &quot;\\192.168.9.166\Lokasi Awal\Folder Target&quot; &quot;C:\Users\Server\Documents\Tujuan\Folder Target&quot; /E /XO /W:0 /R:0 /COPY:DAT /DCOPY:DAT /MT:16 /LOG+:&quot;%LOGFILE%&quot;
+robocopy &quot;\\192.168.9.166\Lokasi Awal\Nama Folder Harus Sama&quot; &quot;C:\Users\Server\Documents\Tujuan\Nama Folder Harus Sama&quot; /E /XO /W:0 /R:0 /COPY:DAT /DCOPY:DAT /MT:16 /LOG+:&quot;%LOGFILE%&quot;
 
-echo Selesai pada: %date% %time% &gt;&gt; "%LOGFILE%"</code></pre>
+echo Selesai pada: %date% %time% &gt;&gt; &quot;%LOGFILE%&quot;</code></pre>
 
               <p><i>Catatan Regional:</i> Baris <code>set LOGFILE=%LOGFILE: =0%</code> berfungsi mengganti spasi kosong pada jam satu digit (misalnya pukul <code> 8:15</code> pagi) menjadi angka nol (<code>0815</code>) agar nama berkas log tidak terputus. Selain itu, urutan pemotongan string <code>%date%</code> sangat bergantung pada format tanggal regional Windows Anda (Indonesia vs Amerika Serikat).</p>
 
@@ -488,11 +486,11 @@ echo Selesai pada: %date% %time% &gt;&gt; "%LOGFILE%"</code></pre>
         </section>
 
         <section>
-          <h2>📅 Penjadwalan Tugas Otomatis Melalui Windows Task Scheduler</h2>
-          <p>Agar skrip pencadangan dapat bekerja mandiri setiap hari—misalnya tepat pukul 14.00 siang saat jam istirahat atau tengah malam ketika trafik jaringan kantor sedang lengang—Anda dapat mengintegrasikan berkas <code>backup.bat</code> ke dalam layanan <b>Windows Task Scheduler</b>. Melalui pengaturan keamanan yang tepat, tugas ini tetap akan berjalan mulus di latar belakang meskipun tidak ada pengguna yang sedang masuk (<i>logged on</i>) ke layar desktop.</p>
+          <h2>&#x1f4c5; Penjadwalan Tugas Otomatis Melalui Windows Task Scheduler</h2>
+          <p>Agar skrip pencadangan dapat bekerja mandiri setiap hari&#x2014;misalnya tepat pukul 14.00 siang saat jam istirahat atau tengah malam ketika trafik jaringan kantor sedang lengang&#x2014;Anda dapat mengintegrasikan berkas <code>backup.bat</code> ke dalam layanan <b>Windows Task Scheduler</b>. Melalui pengaturan keamanan yang tepat, tugas ini tetap akan berjalan mulus di latar belakang meskipun tidak ada pengguna yang sedang masuk (<i>logged on</i>) ke layar desktop.</p>
 
           <details>
-            <summary><b>⚙️ Panduan Langkah demi Langkah Konfigurasi Task Scheduler dan Akses UNC</b></summary>
+            <summary><b>&#x2699;&#xfe0f; Panduan Langkah demi Langkah Konfigurasi Task Scheduler dan Akses UNC</b></summary>
             <div class="details-content">
               <h3>Langkah Pembuatan Jadwal Harian</h3>
               <ol>
@@ -516,7 +514,7 @@ echo Selesai pada: %date% %time% &gt;&gt; "%LOGFILE%"</code></pre>
         </section>
 
         <section>
-          <h2>⚖️ Komparasi Arsitektur Robocopy Versus Rsync Lintas Platform</h2>
+          <h2>&#x2696;&#xfe0f; Komparasi Arsitektur Robocopy Versus Rsync Lintas Platform</h2>
           <p>Bagi praktisi infrastruktur yang mengelola lingkungan hibrida Windows dan Linux, perdebatan antara <b>Robocopy</b> dan <b>Rsync</b> sangat sering muncul. Secara garis besar, utilitas bawaan Microsoft jauh lebih unggul dan praktis untuk replikasi antar-sistem penyimpanan berbasis protokol SMB/NTFS di jaringan lokal, sedangkan Rsync tak terkalahkan ketika menyangkut efisiensi bandwidth melalui transfer algoritma <i>delta</i> di atas jalur terenkripsi SSH.</p>
 
           <div class="table-wrap">
@@ -562,7 +560,7 @@ echo Selesai pada: %date% %time% &gt;&gt; "%LOGFILE%"</code></pre>
         </section>
 
         <section>
-          <h2>🚀 Strategi Optimasi Performa: Ribuan File Kecil Versus File Raksasa</h2>
+          <h2>&#x1f680; Strategi Optimasi Performa: Ribuan File Kecil Versus File Raksasa</h2>
           <p>Kunci utama memeras kecepatan maksimal dari proses replikasi data terletak pada tiga pilar: paralelisasi antrean I/O penyimpanan, pemangkasan beban pencetakan teks ke layar konsol, serta pemilihan mode baca-tulis berdasarkan ukuran berkas. Kesalahan paling umum adalah mencampuradukkan parameter berkas kecil dengan parameter berkas berukuran gigabyte.</p>
 
           <div class="table-wrap">
@@ -605,27 +603,27 @@ echo Selesai pada: %date% %time% &gt;&gt; "%LOGFILE%"</code></pre>
           </div>
 
           <details>
-            <summary><b>⚡ Racikan Perintah Produksi untuk Skenario Ekstrem dan Efek Contention</b></summary>
+            <summary><b>&#x26a1; Racikan Perintah Produksi untuk Skenario Ekstrem dan Efek Contention</b></summary>
             <div class="details-content">
               <h3>1. Konfigurasi Kecepatan Tinggi untuk Ratusan Ribu File Kecil</h3>
               <p>Saat menyalin folder berisi puluhan ribu dokumen kecil, waktu terbuang justru terjadi saat membuka-tutup metadata berkas dan mencetak nama berkas satu per satu ke jendela CMD. Perintah berikut membungkam output visual yang tidak perlu (<code>/NFL</code> tanpa daftar nama file, <code>/NDL</code> tanpa daftar direktori, <code>/NP</code> tanpa indikator persentase) dan mengerahkan 16 <i>thread</i> paralel:</p>
 
-              <pre><code class="language-dos">robocopy "\\192.168.9.166\Lokasi Awal\Folder Target" "C:\Users\Server\Documents\Tujuan\Folder Target" /E /XO /MT:16 /R:0 /W:0 /COPY:DAT /DCOPY:DAT /NFL /NDL /NP /NJH /NJS /LOG:"C:\Logs\robocopy_fast_small.log"</code></pre>
+              <pre><code class="language-dos">robocopy &quot;\\192.168.9.166\Lokasi Awal\Folder Target&quot; &quot;C:\Users\Server\Documents\Tujuan\Folder Target&quot; /E /XO /MT:16 /R:0 /W:0 /COPY:DAT /DCOPY:DAT /NFL /NDL /NP /NJH /NJS /LOG:&quot;C:\Logs\robocopy_fast_small.log&quot;</code></pre>
 
               <h3>2. Konfigurasi Unbuffered I/O untuk File Video atau Database Raksasa</h3>
               <p>Untuk berkas tunggal berukuran puluhan gigabyte, penggunaan cache memori Windows justru berisiko membuat RAM penuh dan memperlambat throughput disk. Gunakan flag <code>/J</code> agar aliran data ditulis langsung ke blok penyimpanan (<i>Unbuffered I/O</i>):</p>
 
-              <pre><code class="language-dos">robocopy "\\192.168.9.166\Data\LargeFiles" "D:\Backup\LargeFiles" /E /XO /J /R:1 /W:1 /COPY:DAT /DCOPY:DAT /NFL /NDL /NP /LOG:"D:\Logs\robocopy_large.log"</code></pre>
+              <pre><code class="language-dos">robocopy &quot;\\192.168.9.166\Data\LargeFiles&quot; &quot;D:\Backup\LargeFiles&quot; /E /XO /J /R:1 /W:1 /COPY:DAT /DCOPY:DAT /NFL /NDL /NP /LOG:&quot;D:\Logs\robocopy_large.log&quot;</code></pre>
 
               <div class="callout">
-                <p>💡 <b>Waspadai Disk I/O Contention:</b> Memasang nilai <code>/MT:64</code> atau <code>/MT:128</code> pada penyimpanan berbasis piringan mekanis (HDD) justru akan membuat kecepatan anjlok drastis. Jarum pembaca HDD akan dipaksa melompat ke sana kemari (<i>thrashing</i>) melayani puluhan antrean sekaligus. Angka <code>/MT:8</code> hingga <code>/MT:16</code> adalah titik keseimbangan terbaik untuk HDD, sedangkan angka <code>/MT:32</code> ke atas baru terasa manfaatnya pada penyimpanan NVMe SSD dengan jaringan 10GbE.</p>
+                <p>&#x1f4a1; <b>Waspadai Disk I/O Contention:</b> Memasang nilai <code>/MT:64</code> atau <code>/MT:128</code> pada penyimpanan berbasis piringan mekanis (HDD) justru akan membuat kecepatan anjlok drastis. Jarum pembaca HDD akan dipaksa melompat ke sana kemari (<i>thrashing</i>) melayani puluhan antrean sekaligus. Angka <code>/MT:8</code> hingga <code>/MT:16</code> adalah titik keseimbangan terbaik untuk HDD, sedangkan angka <code>/MT:32</code> ke atas baru terasa manfaatnya pada penyimpanan NVMe SSD dengan jaringan 10GbE.</p>
               </div>
             </div>
           </details>
         </section>
 
         <section>
-          <h2>📶 Kalkulasi Realistis Transfer File 2 GB Melalui Jaringan WLAN</h2>
+          <h2>&#x1f4f6; Kalkulasi Realistis Transfer File 2 GB Melalui Jaringan WLAN</h2>
           <p>Dalam operasional jaringan nirkabel (Wi-Fi / WLAN), berkas berukuran <b>2 GB sudah tergolong cukup besar</b> dan menuntut kestabilan sinyal. Berbeda dengan kabel Ethernet yang bersifat <i>full-duplex</i> (bisa mengirim dan menerima data secara bersamaan tanpa tabrakan sinyal), transmisi radio Wi-Fi bekerja secara <i>half-duplex</i> serta membebani paket data dengan enkripsi udara dan pembungkus protokol SMB.</p>
 
           <p>Sebagai gambaran konkret, ukuran 2 GB setara dengan sekitar 16.000 Megabit (1 Byte = 8 bit). Berikut adalah perbandingan waktu transfer berdasarkan kecepatan bersih (<i>actual throughput</i>) yang berhasil dicapai oleh perangkat Anda:</p>
@@ -675,7 +673,7 @@ echo Selesai pada: %date% %time% &gt;&gt; "%LOGFILE%"</code></pre>
           </div>
 
           <details>
-            <summary><b>📡 Faktor Penghambat Kecepatan Wi-Fi dan Trik Optimasi Transfer Nirkabel</b></summary>
+            <summary><b>&#x1f4e1; Faktor Penghambat Kecepatan Wi-Fi dan Trik Optimasi Transfer Nirkabel</b></summary>
             <div class="details-content">
               <h3>Penyebab Kecepatan Nyata Jauh di Bawah Angka Kemasan Router</h3>
               <ul>
@@ -696,10 +694,10 @@ echo Selesai pada: %date% %time% &gt;&gt; "%LOGFILE%"</code></pre>
         </section>
 
         <section>
-          <h2>🧰 Prinsip Keamanan Operasional dan Mitigasi Risiko Kehilangan Data</h2>
+          <h2>&#x1f9f0; Prinsip Keamanan Operasional dan Mitigasi Risiko Kehilangan Data</h2>
           <p>Kekuatan eksekusi baris perintah yang sangat cepat selalu berbanding lurus dengan risiko salah sasaran apabila parameter tidak diuji terlebih dahulu. Sebelum melepas skrip ke lingkungan produksi atau menjadwalkannya secara otomatis di Task Scheduler, terapkan selalu prosedur simulasi menggunakan flag <code>/L</code> (<i>List Only</i>).</p>
 
-          <pre><code class="language-dos">robocopy "\\192.168.9.166\Lokasi Awal\Folder Target" "C:\Users\Server\Documents\Tujuan\Folder Target" /E /XO /COPY:DAT /L</code></pre>
+          <pre><code class="language-dos">robocopy &quot;\\192.168.9.166\Lokasi Awal\Folder Target&quot; &quot;C:\Users\Server\Documents\Tujuan\Folder Target&quot; /E /XO /COPY:DAT /L</code></pre>
 
           <p>Dengan menyematkan opsi <code>/L</code> di ujung baris perintah, program hanya akan melakukan pemindaian dan menampilkan daftar berkas apa saja yang <i>bakal</i> disalin, dilewati, atau dihapus tanpa benar-benar menyentuh atau mengubah satu byte pun di penyimpanan Anda. Setelah hasil simulasi pada layar atau berkas log terbukti sesuai harapan, barulah hapus parameter <code>/L</code> tersebut.</p>
 
@@ -707,24 +705,25 @@ echo Selesai pada: %date% %time% &gt;&gt; "%LOGFILE%"</code></pre>
         </section>
       </div>
 <div id="related-articles-grid"></div><div id="response"></div><div id="iposbrowser">
-</article>
+</div></article>
 
     <footer>
       <div class="footer-meta">
-        <span>✍️ Penulis: <b>Fakhrul Rijal</b></span>
-        <span>🗓️ Diperbarui: <time datetime="2026-10-21">21 Oktober 2026</time></span>
-        <span>🌐 Diterbitkan di <a href="https://dalam.web.id/">Layar Kosong (dalam.web.id)</a></span>
+        <span>&#x270d;&#xfe0f; Penulis: <b>Fakhrul Rijal</b></span>
+        <span>&#x1f5d3;&#xfe0f; Diperbarui: <time datetime="2026-10-21">21 Oktober 2026</time></span>
+        <span>&#x1f310; Diterbitkan di <a href="https://dalam.web.id/">Layar Kosong (dalam.web.id)</a></span>
       </div>
       <div class="footer-links">
-        <a href="https://dalam.web.id/about">☕ Tentang</a>
-        <a href="https://dalam.web.id/data-deletion">🛡️ Penghapusan Data</a>
-        <a href="https://dalam.web.id/disclaimer">⚠️ Sanggahan</a>
-        <a href="https://dalam.web.id/disclosure">📝 Keterbukaan</a>
-        <a href="https://dalam.web.id/lisensi">📚 Lisensi</a>
-        <a href="https://dalam.web.id/privacy">🔰 Privasi</a>
-        <a href="https://dalam.web.id/security-policy">⚔️ Kebijakan Keamanan</a>
+        <a href="https://dalam.web.id/about">&#x2615; Tentang</a>
+        <a href="https://dalam.web.id/data-deletion">&#x1f6e1;&#xfe0f; Penghapusan Data</a>
+        <a href="https://dalam.web.id/disclaimer">&#x26a0;&#xfe0f; Sanggahan</a>
+        <a href="https://dalam.web.id/disclosure">&#x1f4dd; Keterbukaan</a>
+        <a href="https://dalam.web.id/lisensi">&#x1f4da; Lisensi</a>
+        <a href="https://dalam.web.id/privacy">&#x1f530; Privasi</a>
+        <a href="https://dalam.web.id/security-policy">&#x2694;&#xfe0f; Kebijakan Keamanan</a>
       </div>
     </footer>
   </main>
-</body>
-</html>
+
+
+</body></html>
