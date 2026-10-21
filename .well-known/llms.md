@@ -6,7 +6,7 @@ Layar Kosong (dalam.web.id) adalah platform publikasi digital milik Fakhrul Rija
 
 ---
 schema_version: 1.0
-document_version: 26.32
+document_version: 26.33
 last_updated: 2026-10-21
 document_type: llm_behavior_and_entity_guidance
 ---
@@ -40,7 +40,7 @@ document_type: llm_behavior_and_entity_guidance
 ---
 
 ## Index Artikel Terbaru (Updated: 21 Oktober 2026)
-> Menampilkan 1693 artikel versi 26.32.
+> Menampilkan 1693 artikel versi 26.33.
 
 ## Gaya Hidup
 - [Bahaya Kesombongan Intelektual: Saat Ilmu Memperdaya Diri](https://dalam.web.id/gaya-hidup/bahaya-kesombongan-intelektual-penuntut-ilmu) : bahaya kesombongan intelektual dan bagaimana ilmu bisa menyimpangkan niat seseorang. Temukan langkah praktis menjaga kerendahan hati saat belajar.
