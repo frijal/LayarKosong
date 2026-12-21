@@ -1,5 +1,5 @@
 [![Prompt Edan](https://img.shields.io/badge/Raw-Prompt_Edan-blue?style=for-the-badge&logo=github)](https://raw.githubusercontent.com/frijal/LayarKosong/main/sementara/prompt-edan.md)
-[![Google Preferred Source](https://img.shields.io/badge/Google-Preferred_Source-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://www.google.com/preferences/source?q=dalam.web.id)
+[![Google Preferred Source](https://img.shields.io/badge/Google-Preferred_Source-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://www.google.com/preferences/source?q=dadide.men)
 [![English](https://img.shields.io/badge/README-English-blue?style=for-the-badge&logo=readme&logoColor=white)](readme-en.md)
 
 # 🚀 Panduan Membuat Static Site
@@ -533,7 +533,7 @@ Sesuaikan informasi pada file-file berikut di root repository:
 
 ### 🙏 Checklist Pra-Launch
 
-* [ ] Ganti seluruh URL `dalam.web.id` dengan domain milikmu.
+* [ ] Ganti seluruh URL `dadide.men` dengan domain milikmu.
 * [ ] Perbarui informasi kontak dan metadata.
 * [ ] Sesuaikan warna, logo, dan branding.
 * [ ] Validasi seluruh internal link.
@@ -587,7 +587,7 @@ Terima kasih kepada semua kontributor yang telah membantu mengembangkan proyek i
 [![Public Domain](https://img.shields.io/badge/Public%20Domain-Yes-orange?logo=creative-commons\&logoColor=white)](#readme)
 [![Free 100%](https://img.shields.io/badge/Free-100%25-brightgreen?logo=opensourceinitiative\&logoColor=white)](#readme)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Yes-blue?logo=github\&logoColor=white)](#readme)
-[![Website](https://img.shields.io/badge/Website-Live-2ea44f?logo=google-chrome\&logoColor=white)](https://dalam.web.id)
+[![Website](https://img.shields.io/badge/Website-Live-2ea44f?logo=google-chrome\&logoColor=white)](https://dadide.men)
 [![HTTPS Enabled](https://img.shields.io/badge/HTTPS-Enabled-blue?logo=letsencrypt\&logoColor=white)](#readme)
 
 **Otomatisasi & CI/CD:**
